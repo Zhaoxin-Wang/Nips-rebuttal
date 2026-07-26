@@ -1,0 +1,41 @@
+{
+  "source_dir": "/mnt/data/dzh/DualLoRA/When-Adversarial-Training-Meets-Vision-Transformers-main",
+  "defaults": {
+    "dataset": "cifar10",
+    "image_size": 32,
+    "patch_size": 4,
+    "num_classes": 10,
+    "mean": [0.4914, 0.4822, 0.4465],
+    "std": [0.2471, 0.2435, 0.2616]
+  },
+  "models": [
+    {
+      "name": "pretrained",
+      "label": "Pretrained",
+      "method": "pretrained",
+      "checkpoint": "/mnt/data/dzh/DualLoRA/checkpoints/clean_96_acc_vit.pth"
+    },
+    {
+      "name": "full",
+      "label": "Full-AT",
+      "method": "full",
+      "checkpoint": "/mnt/data/dzh/DualLoRA/trained_models/main_experiment/fully_finetuned_cifar10_AT_ckpt",
+      "expected_clean": 85.04
+    },
+    {
+      "name": "lora",
+      "label": "LoRA-AT",
+      "method": "lora",
+      "checkpoint": "/mnt/data/dzh/DualLoRA/trained_models/main_experiment/LoRA_cifar10_AT_ckpt.pth",
+      "expected_clean": 79.51,
+      "lora_alpha": 1.0
+    },
+    {
+      "name": "saft",
+      "label": "SAFT",
+      "method": "saft",
+      "checkpoint": "/mnt/data/dzh/DualLoRA/trained_models/main_experiment/Few_Neurons_cifar10_AT_ckpt",
+      "expected_clean": 82.55
+    }
+  ]
+}
