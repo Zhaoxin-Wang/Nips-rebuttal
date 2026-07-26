@@ -1,0 +1,42 @@
+{
+  "source_dir": "/mnt/data/dzh/DualLoRA/When-Adversarial-Training-Meets-Vision-Transformers-main",
+  "defaults": {
+    "dataset": "tinyimagenet",
+    "image_size": 64,
+    "patch_size": 8,
+    "num_classes": 200,
+    "mean": [0.485, 0.456, 0.406],
+    "std": [0.229, 0.224, 0.225]
+  },
+  "models": [
+    {
+      "name": "pretrained",
+      "label": "Pretrained",
+      "method": "pretrained",
+      "checkpoint": "/mnt/data/dzh/DualLoRA/checkpoints/clean_81_tiny_imagenet_vit.pth",
+      "expected_clean": 80.94
+    },
+    {
+      "name": "full",
+      "label": "Full-AT",
+      "method": "full",
+      "checkpoint": "/mnt/data/dzh/DualLoRA/trained_models/different_datasets/fully_finetuned_tiny_imagenet_AT_ckpt",
+      "expected_clean": 58.82
+    },
+    {
+      "name": "lora",
+      "label": "LoRA-AT",
+      "method": "lora",
+      "checkpoint": "/mnt/data/dzh/DualLoRA/log_tiny_imagenet_vit_base_patch16_224_pgd_warmup_cuda:2finalmainimagenetlora/seed42_load/weight_decay_0.000100/drop_rate_1.000000/nw_20.000000/final_checkpoints",
+      "expected_clean": 56.03,
+      "lora_alpha": 1.0
+    },
+    {
+      "name": "saft",
+      "label": "SAFT",
+      "method": "saft",
+      "checkpoint": "/mnt/data/dzh/DualLoRA/trained_models/different_datasets/Few_Neurons_tiny_imagenet_AT_ckpt",
+      "expected_clean": 54.40
+    }
+  ]
+}

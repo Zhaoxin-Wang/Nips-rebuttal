@@ -1,0 +1,42 @@
+{
+  "source_dir": "/mnt/data/dzh/DualLoRA/When-Adversarial-Training-Meets-Vision-Transformers-main",
+  "defaults": {
+    "dataset": "cifar100",
+    "image_size": 32,
+    "patch_size": 4,
+    "num_classes": 100,
+    "mean": [0.5071, 0.4867, 0.4408],
+    "std": [0.2675, 0.2565, 0.2761]
+  },
+  "models": [
+    {
+      "name": "pretrained",
+      "label": "Pretrained",
+      "method": "pretrained",
+      "checkpoint": "/mnt/data/dzh/DualLoRA/checkpoints/clean_86_cifar100_vit.pth",
+      "expected_clean": 86.10
+    },
+    {
+      "name": "full",
+      "label": "Full-AT",
+      "method": "full",
+      "checkpoint": "/mnt/data/dzh/DualLoRA/trained_models/different_datasets/fully_finetuned_cifar100_AT_ckpt",
+      "expected_clean": 64.14
+    },
+    {
+      "name": "lora",
+      "label": "LoRA-AT",
+      "method": "lora",
+      "checkpoint": "/mnt/data/dzh/DualLoRA/log_cifar100_vit_base_patch16_224_pgd_warmup_cuda:1finalmaincifar100lora/seed42_load/weight_decay_0.000100/drop_rate_1.000000/nw_20.000000/final_checkpoints",
+      "expected_clean": 60.78,
+      "lora_alpha": 1.0
+    },
+    {
+      "name": "saft",
+      "label": "SAFT",
+      "method": "saft",
+      "checkpoint": "/mnt/data/dzh/DualLoRA/trained_models/different_datasets/Few_Neurons_cifar100_AT_ckpt",
+      "expected_clean": 62.60
+    }
+  ]
+}
